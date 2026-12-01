@@ -11,10 +11,7 @@ pub fn solve(path: &str) -> (u32, u32){
       .collect();
   let mut counts: HashMap<u32,u32> = HashMap::new();
   input_nums.into_iter().for_each(|n| {
-    match counts.get(&n) {
-      Some(count) => {counts.insert(n, count+1);},
-      None => {counts.insert(n, 1);}
-    }
+    *counts.entry(n).or_insert(0) += 1;
   });
   let mut entries: Vec<(u32, u32)> = counts.into_iter().collect();
   entries.sort_by(|a,b| b.1.cmp(&a.1));
