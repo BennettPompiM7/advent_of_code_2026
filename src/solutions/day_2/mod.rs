@@ -1,4 +1,4 @@
-use std::{array, fs};
+use std::fs;
 
 fn process_input() -> Vec<usize>{
   let input_string = fs::read_to_string("src/solutions/day_2/input.txt").unwrap();
@@ -31,7 +31,18 @@ fn eval_plan(plan: &Vec<usize>) -> usize{
 fn max_plan(plan: &Vec<usize>)-> Vec<usize>{
   let mut counts: [usize; 6] = [0;6];
   plan.iter().for_each(|n| counts[*n] += 1);
-  vec![0]
+  let mut result: Vec<usize> = Vec::new();
+  for _ in 0..counts[0]{
+    result.push(0);
+  }
+  for i in (1..=5).rev(){
+    // println!("{}", i);
+    for _ in 0..counts[i]{
+      result.push(i);
+    }
+  }
+
+  result
 }
 pub fn solve() -> (usize,usize){
   let plan = process_input();
